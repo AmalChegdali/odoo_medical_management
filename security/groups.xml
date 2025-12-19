@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         GROUPE UTILISATEURS (lecture seule)
+         ============================================================ -->
+    <record id="group_cm_users" model="res.groups">
+        <field name="name">Cabinet Médical - Utilisateurs</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <!-- ============================================================
+         GROUPE MANAGERS (droits complets)
+         - Hérite automatiquement du groupe utilisateurs
+         - Le responsable clinique peut tout gérer
+         ============================================================ -->
+    <record id="group_cm_managers" model="res.groups">
+        <field name="name">Cabinet Médical - Managers</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+
+        <!-- Le groupe manager hérite des droits du groupe users -->
+        <field name="implied_ids" eval="[(4, ref('cm_medical.group_cm_users'))]"/>
+    </record>
+
+</odoo>
+

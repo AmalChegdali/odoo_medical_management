@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- VUE LISTE RENDEZ-VOUS -->
+    <record id="view_cm_appointment_tree" model="ir.ui.view">
+        <field name="name">cm.appointment.tree</field>
+        <field name="model">cm.appointment</field>
+        <field name="arch" type="xml">
+            <tree string="Rendez-vous">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state"/>
+                <field name="fee"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- VUE CALENDRIER RENDEZ-VOUS -->
+    <record id="view_cm_appointment_calendar" model="ir.ui.view">
+        <field name="name">cm.appointment.calendar</field>
+        <field name="model">cm.appointment</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_start" date_stop="date_end" string="Rendez-vous">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- VUE FORMULAIRE RENDEZ-VOUS -->
+    <record id="view_cm_appointment_form" model="ir.ui.view">
+        <field name="name">cm.appointment.form</field>
+        <field name="model">cm.appointment</field>
+        <field name="arch" type="xml">
+            <form string="Rendez-vous">
+
+                <header>
+                    <button name="action_confirm" type="object"
+                            string="Confirmer" states="draft"
+                            class="btn-primary"/>
+
+                    <button name="action_done" type="object"
+                            string="Terminer" states="confirmed"
+                            class="btn-primary"/>
+
+                    <button name="action_cancel" type="object"
+                            string="Annuler" states="draft,confirmed"
+                            class="btn-secondary"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done,cancel"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="Objet du rendez-vous"/>
+                            <field name="patient_id"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="is_first_visit"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Actes médicaux">
+                            <field name="act_medical_ids" context="{'default_patient_id': patient_id, 'default_appointment_id': id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="type_id"/>
+                                    <field name="patient_id"/>
+                                    <field name="date_act"/>
+                                    <field name="price"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

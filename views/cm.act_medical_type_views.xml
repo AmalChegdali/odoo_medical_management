@@ -1,0 +1,54 @@
+<odoo>
+    <record id="view_act_medical_type_tree" model="ir.ui.view">
+        <field name="name">cm.act.medical.type.tree</field>
+        <field name="model">cm.act.medical.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_act_medical_type_form" model="ir.ui.view">
+        <field name="name">cm.act.medical.type.form</field>
+        <field name="model">cm.act.medical.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object"
+                            string="Confirmer" states="draft"
+                            class="btn-primary"/>
+
+                    <button name="action_done" type="object"
+                            string="Terminer" states="confirmed"
+                            class="btn-primary"/>
+
+                    <button name="action_cancel" type="object"
+                            string="Annuler" states="draft,confirmed"
+                            class="btn-secondary"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done,cancel"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="active"/>
+                        <field name="duration_minutes"/>
+                        <field name="description"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Actes médicaux">
+                            <field name="act_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
