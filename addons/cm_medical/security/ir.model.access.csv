@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+cm_patient_user,cm.patient user,model_cm_patient,cm_medical.group_cm_users,1,0,0,0
+cm_patient_manager,cm.patient manager,model_cm_patient,cm_medical.group_cm_managers,1,1,1,1
+
+cm_appointment_user,cm.appointment user,model_cm_appointment,cm_medical.group_cm_users,1,0,0,0
+cm_appointment_manager,cm.appointment manager,model_cm_appointment,cm_medical.group_cm_managers,1,1,1,1
+
+cm_act_medical_user,cm.act.medical user,model_cm_act_medical,cm_medical.group_cm_users,1,0,0,0
+cm_act_medical_manager,cm.act.medical manager,model_cm_act_medical,cm_medical.group_cm_managers,1,1,1,1
+
+cm_act_medical_type_user,cm.act.medical.type user,model_cm_act_medical_type,cm_medical.group_cm_users,1,0,0,0
+cm_act_medical_type_manager,cm.act.medical.type manager,model_cm_act_medical_type,cm_medical.group_cm_managers,1,1,1,1

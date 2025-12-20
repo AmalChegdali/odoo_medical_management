@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ============================== -->
+    <!-- ACTIONS -->
+    <!-- ============================== -->
+
+    <!-- Action Patients -->
+    <record id="action_cm_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">cm.patient</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Action Rendez-vous -->
+    <record id="action_cm_appointment" model="ir.actions.act_window">
+        <field name="name">Rendez-vous</field>
+        <field name="res_model">cm.appointment</field>
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="help" type="html">
+            <p>Gérez les rendez-vous médicaux des patients.</p>
+        </field>
+    </record>
+
+    <!-- Action Actes médicaux -->
+    <record id="action_act_medical" model="ir.actions.act_window">
+        <field name="name">Actes médicaux</field>
+        <field name="res_model">cm.act.medical</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Action Types d'actes médicaux -->
+    <record id="action_act_medical_type" model="ir.actions.act_window">
+        <field name="name">Types d'actes médicaux</field>
+        <field name="res_model">cm.act.medical.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ============================== -->
+    <!-- MENUS -->
+    <!-- ============================== -->
+
+    <!-- Menu racine -->
+    <menuitem id="cm_menu_root"
+              name="Cabinet Médical"
+              sequence="10"/>
+
+    <!-- Menu Patients -->
+    <menuitem id="cm_menu_patient"
+              name="Patients"
+              parent="cm_menu_root"
+              action="action_cm_patient"
+              sequence="10"/>
+
+    <!-- Menu Rendez-vous -->
+    <menuitem id="cm_menu_appointment"
+              name="Rendez-vous"
+              parent="cm_menu_root"
+              action="action_cm_appointment"
+              sequence="20"/>
+
+    <!-- Menu Actes médicaux -->
+    <menuitem id="menu_act_medical"
+              name="Actes médicaux"
+              parent="cm_menu_root"
+              action="action_act_medical"
+              sequence="30"/>
+
+    <!-- Menu Types d'actes médicaux -->
+    <menuitem id="menu_act_medical_type"
+              name="Types d'actes médicaux"
+              parent="cm_menu_root"
+              action="action_act_medical_type"
+              sequence="40"/>
+
+</odoo>

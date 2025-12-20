@@ -1,0 +1,73 @@
+<odoo>
+    <record id="view_act_medical_tree" model="ir.ui.view">
+        <field name="name">cm.act.medical.tree</field>
+        <field name="model">cm.act.medical</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="type_id"/>
+                <field name="date_act"/>
+                <field name="price"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- VUE RECHERCHE ACTES MÉDICAUX -->
+    <record id="view_act_medical_search" model="ir.ui.view">
+        <field name="name">cm.act.medical.search</field>
+        <field name="model">cm.act.medical</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un acte médical">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="type_id"/>
+                <field name="date_act"/>
+                <separator/>
+                <filter string="Brouillon" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Réalisé" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Annulé" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <group expand="0" string="Grouper par">
+                    <filter string="Patient" name="group_patient" context="{'group_by': 'patient_id'}"/>
+                    <filter string="Type d'acte" name="group_type" context="{'group_by': 'type_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date_act:day'}"/>
+                    <filter string="Statut" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_act_medical_form" model="ir.ui.view">
+        <field name="name">cm.act.medical.form</field>
+        <field name="model">cm.act.medical</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="patient_id" options="{'no_create': True, 'no_open': False}"/>
+                            <field name="type_id" options="{'no_create': True, 'no_open': False}"/>
+                        </group>
+                        <group>
+                            <field name="date_act" widget="datetime"/>
+                            <field name="appointment_id" options="{'no_create': True}"/>
+                            <field name="price"
+                                   attrs="{'readonly': [('state','=','done')]}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
